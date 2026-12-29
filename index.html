@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio & CV - ALKI SYA'BAN S</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#0B2415',
+                            dark: '#0D2618',
+                            forest: '#183D27',
+                            medium: '#2D6A44',
+                            mint: '#B2D3B8',
+                            sage: '#E2EFE5',
+                            nav: '#123320',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B2415;
+            color: #E2EFE5;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animasi transisi halaman */
+        .page-slide {
+            display: none;
+            animation: slideFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-slide.active {
+            display: block;
+        }
+
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B2415;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D6A44;
+            border-radius: 99px;
+        }
+
+        /* Modal Preview */
+        .modal-backdrop {
+            background: rgba(6, 20, 12, 0.88);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Toast notification */
+        #toast {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Print Styles - Agar Download CV mencetak seluruh 6 slide dengan rapi */
+        @media print {
+            @page {
+                size: landscape;
+                margin: 10mm;
+            }
+            body {
+                background-color: #0B2415 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-slide {
+                display: block !important;
+                opacity: 1 !important;
+                transform: none !important;
+                animation: none !important;
+                page-break-after: always;
+                break-after: page;
+                padding-top: 10px !important;
+                padding-bottom: 10px !important;
+                min-height: 90vh;
+            }
+            .page-slide:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            main {
+                padding-bottom: 0 !important;
+                padding-top: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-brand-mint selection:text-brand-dark">
+
+    <!-- Tombol Download CV / Install CV (Fixed Pojok Kanan Atas) -->
+    <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 no-print">
+        <button onclick="downloadCV()" title="Download CV dalam format PDF"
+            class="group flex items-center gap-2.5 bg-brand-mint hover:bg-white text-brand-dark font-semibold text-sm sm:text-base px-4 sm:px-5 py-2.5 sm:py-3 rounded-full shadow-xl shadow-black/30 border-2 border-brand-sage transition-all duration-300 hover:scale-105 active:scale-95">
+            <i data-lucide="download" class="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:-translate-y-0.5"></i>
+            <span>Download CV</span>
+        </button>
+    </div>
+
+    <!-- Container Utama -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-28 sm:pb-32 flex flex-col justify-center">
+
+        <!-- ================= SLIDE 1: HOME ================= -->
+        <section id="slide-home" class="page-slide active w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+                
+                <!-- Kolom Kiri (~65% -> 8 dari 12 kolom) -->
+                <div class="lg:col-span-8 flex flex-col gap-5 sm:gap-6">
+                    <!-- Kartu Besar Atas: Intro -->
+                    <div class="bg-brand-sage text-brand-dark rounded-[28px] sm:rounded-[36px] p-8 sm:p-12 lg:p-14 flex-1 flex flex-col justify-center shadow-lg">
+                        <p class="text-brand-medium text-lg sm:text-xl font-medium mb-2 sm:mb-3">Hello, I am</p>
+                        <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-brand-dark leading-none mb-4 sm:mb-6">Alki</h1>
+                        <p class="text-xl sm:text-2xl lg:text-3xl font-medium text-brand-dark tracking-wide">ALKI SYA'BAN S</p>
+                    </div>
+
+                    <!-- Baris Bawah: Info Portofolio & 2 Tombol -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5">
+                        <!-- Kotak Kiri Gelap -->
+                        <div class="sm:col-span-6 bg-brand-forest rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 flex flex-col justify-center shadow-lg">
+                            <h2 class="text-white text-2xl sm:text-3xl font-bold leading-snug">Portofolio</h2>
+                            <p class="text-white text-xl sm:text-2xl font-bold leading-snug">Curriculum Vitae</p>
+                        </div>
+
+                        <!-- Dua Tombol Bertumpuk Kanan -->
+                        <div class="sm:col-span-6 flex flex-col gap-3 sm:gap-4 justify-between">
+                            <button onclick="navigateTo('profile')"
+                                class="w-full flex-1 bg-brand-medium hover:bg-[#367e52] text-white font-semibold text-lg sm:text-xl underline underline-offset-4 py-4 px-6 rounded-[22px] sm:rounded-[26px] transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.98]">
+                                View Profile
+                            </button>
+                            <button onclick="navigateTo('contact')"
+                                class="w-full flex-1 bg-white hover:bg-brand-sage text-brand-dark font-bold text-lg sm:text-xl underline underline-offset-4 py-4 px-6 rounded-[22px] sm:rounded-[26px] transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.98]">
+                                Contact Me
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (~35% -> 4 dari 12 kolom): Foto Profil Formal -->
+                <div class="lg:col-span-4 bg-brand-mint rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 flex flex-col items-center justify-center shadow-lg">
+                    <!-- Pas Foto 3:4 Latar Merah Formal dengan Fitur Upload / Ganti Foto -->
+                    <div id="photo-container" onclick="triggerPhotoUpload()" title="Klik untuk mengganti foto profil"
+                        class="w-full max-w-[280px] aspect-[3/4] bg-[#C80000] rounded-xl overflow-hidden shadow-md relative flex items-end justify-center group cursor-pointer select-none">
+                        <img id="profile-photo-img" src="image_74fcba.jpg" alt="Foto Profil ALKI SYA'BAN S"
+                            class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://placehold.co/300x400/C80000/FFFFFF?text=ALKI+SYA%27BAN+S';">
+                        
+                        <!-- Overlay Upload / Change Photo (disembunyikan saat print) -->
+                        <div class="no-print absolute inset-0 bg-brand-dark/60 opacity-0 group-hover:opacity-100 active:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center gap-2 text-white p-4 text-center">
+                            <div class="w-11 h-11 rounded-full bg-brand-mint text-brand-dark flex items-center justify-center shadow-lg">
+                                <i data-lucide="camera" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-sm font-semibold tracking-wide">Upload / Change Photo</span>
+                            <span class="text-[11px] text-brand-sage/90">Klik untuk memilih gambar</span>
+                        </div>
+
+                        <!-- Hidden File Input -->
+                        <input type="file" id="photoUpload" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                    </div>
+
+                    <!-- Tombol aksi kecil di bawah foto (disembunyikan saat print) -->
+                    <div class="no-print mt-4 flex items-center gap-2">
+                        <button type="button" onclick="triggerPhotoUpload()"
+                            class="text-xs font-semibold text-brand-dark bg-brand-sage/90 hover:bg-white px-3.5 py-1.5 rounded-full shadow-sm transition-colors flex items-center gap-1.5">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                            <span>Change Photo</span>
+                        </button>
+                        <button type="button" id="reset-photo-btn" onclick="resetProfilePhoto(event)"
+                            class="hidden text-xs font-semibold text-white bg-brand-forest/80 hover:bg-brand-forest px-3 py-1.5 rounded-full shadow-sm transition-colors flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 2: PROFILE ================= -->
+        <section id="slide-profile" class="page-slide w-full">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6 sm:mb-8">Personal Information</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+                <!-- Baris 1 -->
+                <div class="md:col-span-8 bg-brand-sage text-brand-dark rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 shadow-md">
+                    <p class="text-brand-medium text-sm sm:text-base font-semibold mb-1.5">Full name</p>
+                    <p class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-wide">ALKI SYA'BAN S</p>
+                </div>
+                <div class="md:col-span-4 bg-brand-medium text-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 shadow-md">
+                    <p class="text-brand-mint text-sm sm:text-base font-semibold mb-1.5">Student ID (NIM)</p>
+                    <p class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-wide">2609010243</p>
+                </div>
+
+                <!-- Baris 2 -->
+                <div class="md:col-span-4 bg-brand-forest text-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 shadow-md">
+                    <p class="text-brand-mint text-sm sm:text-base font-semibold mb-1.5">Place and date of birth</p>
+                    <p class="text-lg sm:text-xl font-medium">Medan, 23 Agustus 2008</p>
+                </div>
+                <div class="md:col-span-4 bg-brand-mint text-brand-dark rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 shadow-md">
+                    <p class="text-brand-medium text-sm sm:text-base font-semibold mb-1.5">Nationality</p>
+                    <p class="text-lg sm:text-xl font-medium">Indonesia</p>
+                </div>
+                <div class="md:col-span-4 bg-brand-sage text-brand-dark rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 shadow-md">
+                    <p class="text-brand-medium text-sm sm:text-base font-semibold mb-1.5">Study program</p>
+                    <p class="text-lg sm:text-xl font-medium">Information System G1</p>
+                </div>
+
+                <!-- Baris 3 -->
+                <div class="md:col-span-6 bg-brand-mint text-brand-dark rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 shadow-md">
+                    <p class="text-brand-medium text-sm sm:text-base font-semibold mb-1.5">University</p>
+                    <p class="text-lg sm:text-xl lg:text-2xl font-medium leading-snug">Universitas Muhammadiyah Sumatera Utara</p>
+                </div>
+                <div class="md:col-span-6 bg-brand-forest text-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 shadow-md">
+                    <p class="text-brand-mint text-sm sm:text-base font-semibold mb-1.5">Address</p>
+                    <p class="text-lg sm:text-xl lg:text-2xl font-medium">JL. MAPILINDO NO.119</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 3: ABOUT ================= -->
+        <section id="slide-about" class="page-slide w-full">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6 sm:mb-8">About Me</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <!-- Who I am -->
+                <div class="bg-brand-sage text-brand-dark rounded-[24px] sm:rounded-[28px] p-7 sm:p-9 shadow-md flex flex-col justify-center">
+                    <h3 class="text-brand-medium text-lg sm:text-xl font-bold mb-3">Who I am</h3>
+                    <p class="text-base sm:text-lg leading-relaxed font-medium">
+                        My name is ALKI SYA'BAN S. I am an Information Systems student at Universitas Muhammadiyah Sumatera Utara (UMSU), originally from Bilah Hilir, Labuhanbatu.
+                    </p>
+                </div>
+
+                <!-- Experience -->
+                <div class="bg-brand-forest text-white rounded-[24px] sm:rounded-[28px] p-7 sm:p-9 shadow-md flex flex-col justify-center">
+                    <h3 class="text-brand-mint text-lg sm:text-xl font-bold mb-3">Experience</h3>
+                    <p class="text-base sm:text-lg leading-relaxed text-brand-sage">
+                        Through my coursework, I have worked on database design, hardware and software integration, and a presentation about AI agents for business.
+                    </p>
+                </div>
+
+                <!-- Skills -->
+                <div class="bg-brand-mint text-brand-dark rounded-[24px] sm:rounded-[28px] p-7 sm:p-9 shadow-md flex flex-col justify-center">
+                    <h3 class="text-brand-medium text-lg sm:text-xl font-bold mb-3">Skills</h3>
+                    <p class="text-base sm:text-lg leading-relaxed font-medium">
+                        I have skills in editing, and I want to keep developing my abilities in information technology.
+                    </p>
+                </div>
+
+                <!-- Goal -->
+                <div class="bg-brand-medium text-white rounded-[24px] sm:rounded-[28px] p-7 sm:p-9 shadow-md flex flex-col justify-center">
+                    <h3 class="text-brand-sage text-lg sm:text-xl font-bold mb-3">Goal</h3>
+                    <p class="text-base sm:text-lg leading-relaxed">
+                        I am eager to learn, and I am looking for opportunities to gain practical experience, work with others and contribute to a team.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 4: EDUCATION ================= -->
+        <section id="slide-education" class="page-slide w-full">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-8 sm:mb-10">Education</h2>
+
+            <!-- Timeline Wrapper -->
+            <div class="relative">
+                <!-- Garis Timeline Horizontal (Desktop) -->
+                <div class="hidden md:block absolute top-9 left-8 right-8 h-2 bg-brand-medium rounded-full z-0"></div>
+
+                <!-- 4 Kolom Pendidikan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 relative z-10">
+                    
+                    <!-- 1: Elementary School -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-mint text-brand-dark font-bold text-2xl sm:text-3xl flex items-center justify-center shadow-lg mb-5 sm:mb-7 border-4 border-brand-bg">
+                            1
+                        </div>
+                        <div class="w-full h-full bg-brand-forest rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 shadow-md flex flex-col">
+                            <p class="text-brand-mint text-sm sm:text-base font-bold mb-2">Elementary School</p>
+                            <p class="text-white text-xl sm:text-2xl font-medium">MIS Ubudiyah</p>
+                        </div>
+                    </div>
+
+                    <!-- 2: Junior High School -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-mint text-brand-dark font-bold text-2xl sm:text-3xl flex items-center justify-center shadow-lg mb-5 sm:mb-7 border-4 border-brand-bg">
+                            2
+                        </div>
+                        <div class="w-full h-full bg-brand-forest rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 shadow-md flex flex-col">
+                            <p class="text-brand-mint text-sm sm:text-base font-bold mb-2">Junior High School</p>
+                            <p class="text-white text-xl sm:text-2xl font-medium leading-snug">SMP Muhammadiyah 07</p>
+                        </div>
+                    </div>
+
+                    <!-- 3: Senior High School -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-mint text-brand-dark font-bold text-2xl sm:text-3xl flex items-center justify-center shadow-lg mb-5 sm:mb-7 border-4 border-brand-bg">
+                            3
+                        </div>
+                        <div class="w-full h-full bg-brand-forest rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 shadow-md flex flex-col">
+                            <p class="text-brand-mint text-sm sm:text-base font-bold mb-2">Senior High School</p>
+                            <p class="text-white text-xl sm:text-2xl font-medium">SMAN 7 Medan</p>
+                        </div>
+                    </div>
+
+                    <!-- 4: University (current) -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-mint text-brand-dark font-bold text-2xl sm:text-3xl flex items-center justify-center shadow-lg mb-5 sm:mb-7 border-4 border-brand-bg">
+                            4
+                        </div>
+                        <div class="w-full h-full bg-brand-sage text-brand-dark rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 shadow-md flex flex-col">
+                            <p class="text-brand-medium text-sm sm:text-base font-bold mb-2">University (current)</p>
+                            <p class="text-brand-dark text-xl sm:text-2xl font-medium leading-snug">Universitas Muhammadiyah Sumatera Utara (UMSU)</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 5: CERTIFICATES ================= -->
+        <section id="slide-certificates" class="page-slide w-full">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6 sm:mb-8">Certificates & Awards</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Sertifikat 1: BAM -->
+                <div class="flex flex-col gap-3">
+                    <div onclick="openCertModal('bam')" class="cursor-pointer group relative bg-white text-slate-800 rounded-xl overflow-hidden shadow-2xl border-[6px] border-[#1e4b7a] aspect-[1.42/1] flex flex-col justify-between p-4 sm:p-6 transition-transform duration-300 hover:-translate-y-1">
+                        <!-- Corner accents -->
+                        <div class="absolute top-0 left-0 w-16 h-16 bg-[#1e4b7a] rounded-br-full opacity-90"></div>
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-[#1e4b7a] rounded-bl-full opacity-90"></div>
+                        <div class="absolute bottom-0 left-0 w-16 h-16 bg-[#1e4b7a] rounded-tr-full opacity-90"></div>
+                        <div class="absolute bottom-0 right-0 w-16 h-16 bg-[#1e4b7a] rounded-tl-full opacity-90"></div>
+                        
+                        <div class="relative z-10 text-center flex flex-col h-full justify-between">
+                            <div>
+                                <div class="flex justify-center items-center gap-2 mb-1">
+                                    <span class="text-[10px] sm:text-xs font-bold text-[#1e4b7a] tracking-widest uppercase">UMSU • DIKTISAINTEK BERDAMPAK</span>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#1e4b7a] leading-none">Sertifikat</h3>
+                                <p class="text-[10px] sm:text-xs text-slate-600 mt-1">Nomor : 6432/II.3.AU/UMSU-BAM/F/2026</p>
+                                <p class="font-serif italic text-[11px] sm:text-xs text-slate-500 mt-2">Diberikan Kepada :</p>
+                            </div>
+
+                            <div class="my-1">
+                                <p class="text-xs sm:text-sm font-bold text-slate-800 border-b border-dotted border-slate-500 inline-block px-4 pb-0.5">Nama : ALKI SYA'BAN S</p><br>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800 border-b border-dotted border-slate-500 inline-block px-4 pb-0.5 mt-1">NPM : 2609010243</p>
+                                <p class="text-[10px] text-slate-500 mt-1">Dinyatakan Telah :</p>
+                                <p class="font-script text-2xl sm:text-3xl text-slate-800 leading-none">Lulus</p>
+                                <p class="text-[9px] sm:text-[10px] text-slate-600 max-w-[85%] mx-auto mt-1 leading-tight">
+                                    Dalam rangka mengikuti Baitul Arqam Mahasiswa (BAM) yang diselenggarakan oleh Universitas Muhammadiyah Sumatera Utara
+                                </p>
+                            </div>
+
+                            <div class="flex justify-between items-end px-4 sm:px-6 text-[8px] sm:text-[9px] text-slate-600">
+                                <div class="text-center">
+                                    <div class="w-10 h-10 mx-auto rounded-full border border-indigo-400/50 flex items-center justify-center text-[7px] font-bold text-indigo-800 mb-0.5">STEMPEL</div>
+                                </div>
+                                <div class="text-center">
+                                    <p class="mb-3">Medan, 28 Desember 2026</p>
+                                    <p class="font-bold text-slate-800">Assoc. Prof. Dr. Faisal, S.H., M.Hum</p>
+                                    <p>Wakil Rektor Bidang Kemahasiswaan & Alumni</p>
+                                </div>
+                                <div class="w-9 h-9 border border-slate-400 bg-slate-100 flex items-center justify-center text-[7px] font-mono">QR</div>
+                            </div>
+                        </div>
+
+                        <!-- Hover Overlay -->
+                        <div class="absolute inset-0 bg-brand-dark/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-20">
+                            <span class="bg-brand-mint text-brand-dark font-semibold text-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
+                                <i data-lucide="maximize-2" class="w-4 h-4"></i> Lihat Sertifikat
+                            </span>
+                        </div>
+                    </div>
+                    <button onclick="openCertModal('bam')" class="text-left text-brand-mint hover:text-white text-sm sm:text-base font-medium underline underline-offset-4 transition-colors px-1">
+                        Baitul Arqam Mahasiswa: Lihat sertifikat
+                    </button>
+                </div>
+
+                <!-- Sertifikat 2: Seminar Coding Camp PK IMM -->
+                <div class="flex flex-col gap-3">
+                    <div onclick="openCertModal('imm')" class="cursor-pointer group relative bg-white text-slate-800 rounded-xl overflow-hidden shadow-2xl border-[6px] border-[#7a1515] aspect-[1.42/1] flex flex-col justify-between p-4 sm:p-6 transition-transform duration-300 hover:-translate-y-1">
+                        <!-- Gold & Maroon diagonal decoration -->
+                        <div class="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-[#d4af37] to-[#7a1515] rotate-45 opacity-90"></div>
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-tr from-[#7a1515] to-[#d4af37] rotate-45 opacity-90"></div>
+
+                        <div class="relative z-10 text-center flex flex-col h-full justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 text-[9px] sm:text-[10px] font-bold text-[#7a1515] uppercase mb-1">
+                                    <span>UMSU</span> • <span>IMM FIKTI</span>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#0f294a] tracking-wider mt-1">SERTIFIKAT</h3>
+                                <p class="text-[10px] sm:text-xs text-slate-500 mt-1">Diberikan kepada :</p>
+                                <p class="text-lg sm:text-2xl font-bold text-[#0f294a] border-b border-slate-400 inline-block px-6 pb-0.5 mt-0.5">Alki Sya'Ban S</p>
+                            </div>
+
+                            <div class="my-1">
+                                <p class="text-[10px] sm:text-xs text-slate-500">Sebagai :</p>
+                                <p class="text-base sm:text-xl font-extrabold text-[#0f294a] tracking-wide">PESERTA</p>
+                                <p class="text-[9px] sm:text-[11px] text-slate-700 max-w-[85%] mx-auto mt-1 leading-snug">
+                                    Dalam Kegiatan Seminar Coding Camp PK IMM<br>
+                                    Fakultas Ilmu Komputer Dan Teknologi Informasi<br>
+                                    Universitas Muhammadiyah Sumatera Utara 2026
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 items-end text-[7px] sm:text-[8px] text-slate-700 pt-2">
+                                <div>
+                                    <p class="font-bold border-t border-slate-400 pt-1">Ferdiansyah Putra Pratama</p>
+                                    <p class="text-slate-500">KETUA UMUM</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold border-t border-slate-400 pt-1">Assoc. Prof. Dr. Alkhowarizmi, M.Kom</p>
+                                    <p class="text-slate-500">DEKAN FIKTI UMSU</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold border-t border-slate-400 pt-1">Firman Aydo Saputra</p>
+                                    <p class="text-slate-500">KETUA PANITIA</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hover Overlay -->
+                        <div class="absolute inset-0 bg-brand-dark/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-20">
+                            <span class="bg-brand-mint text-brand-dark font-semibold text-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
+                                <i data-lucide="maximize-2" class="w-4 h-4"></i> Lihat Sertifikat
+                            </span>
+                        </div>
+                    </div>
+                    <button onclick="openCertModal('imm')" class="text-left text-brand-mint hover:text-white text-sm sm:text-base font-medium underline underline-offset-4 transition-colors px-1">
+                        Peserta Seminar Coding Camp PK IMM
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= SLIDE 6: CONTACT ================= -->
+        <section id="slide-contact" class="page-slide w-full">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6 sm:mb-8">Contact</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <!-- Email Card -->
+                <div class="bg-brand-sage text-brand-dark rounded-[28px] p-8 sm:p-10 shadow-lg flex flex-col justify-between gap-6">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-medium text-white flex items-center justify-center mb-5 shadow-md">
+                            <i data-lucide="mail" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-brand-medium text-base font-semibold mb-1">Email</p>
+                        <a href="mailto:alkisyaban9@gmail.com" class="text-xl sm:text-2xl lg:text-3xl font-bold text-brand-dark hover:text-brand-medium transition-colors break-all">
+                            alkisyaban9@gmail.com
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="mailto:alkisyaban9@gmail.com" class="flex-1 text-center bg-brand-medium hover:bg-brand-forest text-white font-semibold py-3 px-5 rounded-2xl transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i> Kirim Email
+                        </a>
+                        <button onclick="copyText('alkisyaban9@gmail.com', 'Email')" class="bg-brand-mint hover:bg-white text-brand-dark font-semibold py-3 px-5 rounded-2xl transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Salin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="bg-brand-forest text-white rounded-[28px] p-8 sm:p-10 shadow-lg flex flex-col justify-between gap-6">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-mint text-brand-dark flex items-center justify-center mb-5 shadow-md">
+                            <i data-lucide="phone" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-brand-mint text-base font-semibold mb-1">Phone</p>
+                        <a href="tel:+6285701851311" class="text-xl sm:text-2xl lg:text-3xl font-bold text-white hover:text-brand-mint transition-colors">
+                            +6285701851311
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://wa.me/6285701851311" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-brand-mint hover:bg-white text-brand-dark font-semibold py-3 px-5 rounded-2xl transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                        </a>
+                        <button onclick="copyText('+6285701851311', 'Nomor telepon')" class="bg-brand-medium hover:bg-[#367e52] text-white font-semibold py-3 px-5 rounded-2xl transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="copy" class="w-4 h-4"></i> Salin
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= BOTTOM FLOATING PILL NAVIGATION ================= -->
+    <nav class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl no-print">
+        <div class="bg-brand-nav/95 backdrop-blur-md border border-brand-medium/40 rounded-full p-1.5 sm:p-2 shadow-2xl shadow-black/50 flex items-center justify-between overflow-x-auto no-scrollbar">
+            <button onclick="navigateTo('home')" data-tab="home" class="nav-pill active flex-1 whitespace-nowrap px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm md:text-base font-medium transition-all duration-200">
+                Home
+            </button>
+            <button onclick="navigateTo('profile')" data-tab="profile" class="nav-pill flex-1 whitespace-nowrap px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm md:text-base font-medium transition-all duration-200">
+                Profile
+            </button>
+            <button onclick="navigateTo('about')" data-tab="about" class="nav-pill flex-1 whitespace-nowrap px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm md:text-base font-medium transition-all duration-200">
+                About
+            </button>
+            <button onclick="navigateTo('education')" data-tab="education" class="nav-pill flex-1 whitespace-nowrap px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm md:text-base font-medium transition-all duration-200">
+                Education
+            </button>
+            <button onclick="navigateTo('certificates')" data-tab="certificates" class="nav-pill flex-1 whitespace-nowrap px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm md:text-base font-medium transition-all duration-200">
+                Certificates
+            </button>
+            <button onclick="navigateTo('contact')" data-tab="contact" class="nav-pill flex-1 whitespace-nowrap px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm md:text-base font-medium transition-all duration-200">
+                Contact
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= MODAL PREVIEW SERTIFIKAT ================= -->
+    <div id="cert-modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4 no-print" onclick="closeCertModal()">
+        <div class="bg-brand-forest border border-brand-mint/30 rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl relative" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-title" class="text-white font-bold text-lg sm:text-xl">Preview Sertifikat</h3>
+                <button onclick="closeCertModal()" class="w-9 h-9 rounded-full bg-brand-dark hover:bg-brand-mint text-white hover:text-brand-dark flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modal-content" class="w-full"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 right-6 z-50 bg-brand-sage text-brand-dark font-semibold px-5 py-3 rounded-2xl shadow-xl border border-brand-mint opacity-0 translate-y-2 pointer-events-none flex items-center gap-2 no-print">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-medium"></i>
+        <span id="toast-message">Disalin ke clipboard!</span>
+    </div>
+
+    <style>
+        .nav-pill {
+            color: #E2EFE5;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: rgba(226, 239, 229, 0.45);
+        }
+        .nav-pill:hover {
+            color: #B2D3B8;
+        }
+        .nav-pill.active {
+            background-color: #B2D3B8;
+            color: #0D2618;
+            font-weight: 700;
+            text-decoration-color: #0D2618;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Kunci localStorage untuk menyimpan foto profil
+        const PHOTO_STORAGE_KEY = 'alki_portfolio_profile_photo';
+        const DEFAULT_PHOTO_SRC = 'image_74fcba.jpg';
+
+        // Muat foto profil yang tersimpan di localStorage saat halaman dibuka
+        (function loadSavedPhoto() {
+            try {
+                const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+                const imgEl = document.getElementById('profile-photo-img');
+                const resetBtn = document.getElementById('reset-photo-btn');
+                if (savedPhoto && imgEl) {
+                    imgEl.src = savedPhoto;
+                    if (resetBtn) resetBtn.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.warn('Tidak dapat memuat foto dari localStorage:', err);
+            }
+        })();
+
+        // Memicu dialog pemilihan file
+        function triggerPhotoUpload() {
+            const input = document.getElementById('photoUpload');
+            if (input) input.click();
+        }
+
+        // Menangani file foto yang diunggah & menyimpannya ke localStorage
+        function handlePhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Mohon pilih file gambar (JPG/PNG/WebP).');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const imgEl = document.getElementById('profile-photo-img');
+                const resetBtn = document.getElementById('reset-photo-btn');
+                if (imgEl) {
+                    imgEl.src = dataUrl;
+                }
+                if (resetBtn) {
+                    resetBtn.classList.remove('hidden');
+                }
+                try {
+                    localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
+                    showToast('Foto profil berhasil diperbarui!');
+                } catch (err) {
+                    showToast('Foto diperbarui (ukuran terlalu besar untuk disimpan permanen).');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Mengembalikan foto profil ke foto default
+        function resetProfilePhoto(event) {
+            if (event) event.stopPropagation();
+            const imgEl = document.getElementById('profile-photo-img');
+            const resetBtn = document.getElementById('reset-photo-btn');
+            const input = document.getElementById('photoUpload');
+            try {
+                localStorage.removeItem(PHOTO_STORAGE_KEY);
+            } catch (err) {
+                console.warn('Gagal menghapus foto dari localStorage:', err);
+            }
+            if (imgEl) imgEl.src = DEFAULT_PHOTO_SRC;
+            if (resetBtn) resetBtn.classList.add('hidden');
+            if (input) input.value = '';
+            showToast('Foto profil dikembalikan ke default.');
+        }
+
+        // Navigasi antar slide/tab
+        function navigateTo(tabId) {
+            // Sembunyikan semua slide
+            document.querySelectorAll('.page-slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            // Tampilkan slide yang dipilih
+            const activeSlide = document.getElementById(`slide-${tabId}`);
+            if (activeSlide) {
+                activeSlide.classList.add('active');
+            }
+
+            // Update status aktif pada pil navigasi bawah
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Scroll ke atas halaman dengan mulus
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fungsi Download CV (memicu print dialog untuk Simpan sebagai PDF seluruh 6 slide)
+        function downloadCV() {
+            window.print();
+        }
+
+        // Fungsi Salin Teks ke Clipboard
+        function copyText(text, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} berhasil disalin!`);
+            } catch (err) {
+                showToast(`Gagal menyalin ${label}.`);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Toast notification helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // Modal Preview Sertifikat
+        function openCertModal(type) {
+            const modal = document.getElementById('cert-modal');
+            const title = document.getElementById('modal-title');
+            const content = document.getElementById('modal-content');
+
+            if (type === 'bam') {
+                title.textContent = 'Sertifikat Baitul Arqam Mahasiswa (BAM)';
+                content.innerHTML = `
+                    <div class="bg-white text-slate-800 rounded-xl p-6 sm:p-10 border-[8px] border-[#1e4b7a] text-center space-y-3 shadow-inner">
+                        <p class="text-xs font-bold text-[#1e4b7a] tracking-widest uppercase">Universitas Muhammadiyah Sumatera Utara • DIKTISAINTEK BERDAMPAK</p>
+                        <h4 class="font-serif text-4xl font-bold text-[#1e4b7a]">Sertifikat</h4>
+                        <p class="text-sm text-slate-600">Nomor : <strong>6432/II.3.AU/UMSU-BAM/F/2026</strong></p>
+                        <p class="font-serif italic text-slate-500 pt-2">Diberikan Kepada :</p>
+                        <p class="text-xl font-bold text-slate-900">Nama : ALKI SYA'BAN S</p>
+                        <p class="text-lg font-bold text-slate-800">NPM : 2609010243</p>
+                        <p class="text-sm text-slate-500 pt-1">Dinyatakan Telah :</p>
+                        <p class="font-script text-5xl text-slate-900">Lulus</p>
+                        <p class="text-sm text-slate-600 max-w-lg mx-auto">Dalam rangka mengikuti <strong>Baitul Arqam Mahasiswa (BAM)</strong> yang diselenggarakan oleh Universitas Muhammadiyah Sumatera Utara.</p>
+                        <p class="text-sm text-slate-700 pt-4 font-medium">Medan, 28 Desember 2026</p>
+                        <p class="text-sm font-bold text-slate-900">Assoc. Prof. Dr. Faisal, S.H., M.Hum</p>
+                        <p class="text-xs text-slate-500">Wakil Rektor Bidang Kemahasiswaan dan Alumni</p>
+                    </div>
+                `;
+            } else {
+                title.textContent = 'Sertifikat Seminar Coding Camp PK IMM';
+                content.innerHTML = `
+                    <div class="bg-white text-slate-800 rounded-xl p-6 sm:p-10 border-[8px] border-[#7a1515] text-center space-y-3 shadow-inner">
+                        <p class="text-xs font-bold text-[#7a1515] tracking-widest uppercase">UMSU • IMM FIKTI</p>
+                        <h4 class="font-serif text-4xl font-bold text-[#0f294a] tracking-wider">SERTIFIKAT</h4>
+                        <p class="text-sm text-slate-500 pt-1">Diberikan kepada :</p>
+                        <p class="text-3xl font-bold text-[#0f294a] border-b-2 border-slate-300 inline-block px-8 pb-1">Alki Sya'Ban S</p>
+                        <p class="text-sm text-slate-500 pt-2">Sebagai :</p>
+                        <p class="text-2xl font-extrabold text-[#0f294a]">PESERTA</p>
+                        <p class="text-sm text-slate-700 max-w-lg mx-auto leading-relaxed">
+                            Dalam Kegiatan <strong>Seminar Coding Camp PK IMM</strong><br>
+                            Fakultas Ilmu Komputer Dan Teknologi Informasi<br>
+                            Universitas Muhammadiyah Sumatera Utara 2026
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 text-xs text-slate-700">
+                            <div><p class="font-bold border-t border-slate-400 pt-1">Ferdiansyah Putra Pratama</p><p class="text-slate-500">KETUA UMUM</p></div>
+                            <div><p class="font-bold border-t border-slate-400 pt-1">Assoc. Prof. Dr. Alkhowarizmi, M.Kom</p><p class="text-slate-500">DEKAN FIKTI UMSU</p></div>
+                            <div><p class="font-bold border-t border-slate-400 pt-1">Firman Aydo Saputra</p><p class="text-slate-500">KETUA PANITIA</p></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCertModal() {
+            const modal = document.getElementById('cert-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
